@@ -58,12 +58,26 @@ const WindowCard = ({ title, description, index }: WindowCardProps) => {
             <div className={`${styles.edge} ${styles.edgeRight}`} />
             <div className={`${styles.edge} ${styles.edgeTop}`} />
             <div className={`${styles.edge} ${styles.edgeBottom}`} />
-            <div className={styles.paneGrid}>
-              {[...Array(6)].map((_, i) => (
-                <div key={`left-${i}`} className={styles.pane}>
-                  <div className={styles.glass} />
-                </div>
-              ))}
+            <div className={`${styles.edge} ${styles.edgeLeftOuter}`} />
+
+            <div className={`${styles.shutterFace} ${styles.faceFront}`}>
+              <div className={styles.paneGrid}>
+                {[...Array(6)].map((_, i) => (
+                  <div key={`left-front-${i}`} className={styles.pane}>
+                    <div className={styles.glass} />
+                  </div>
+                ))}
+              </div>
+            </div>
+            
+            <div className={`${styles.shutterFace} ${styles.faceBack}`}>
+              <div className={styles.paneGrid}>
+                {[...Array(6)].map((_, i) => (
+                  <div key={`left-back-${i}`} className={styles.pane}>
+                    <div className={styles.glass} />
+                  </div>
+                ))}
+              </div>
             </div>
           </motion.div>
           
@@ -77,12 +91,26 @@ const WindowCard = ({ title, description, index }: WindowCardProps) => {
             <div className={`${styles.edge} ${styles.edgeLeft}`} />
             <div className={`${styles.edge} ${styles.edgeTop}`} />
             <div className={`${styles.edge} ${styles.edgeBottom}`} />
-            <div className={styles.paneGrid}>
-              {[...Array(6)].map((_, i) => (
-                <div key={`right-${i}`} className={styles.pane}>
-                  <div className={styles.glass} />
-                </div>
-              ))}
+            <div className={`${styles.edge} ${styles.edgeRightOuter}`} />
+
+            <div className={`${styles.shutterFace} ${styles.faceFront}`}>
+              <div className={styles.paneGrid}>
+                {[...Array(6)].map((_, i) => (
+                  <div key={`right-front-${i}`} className={styles.pane}>
+                    <div className={styles.glass} />
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className={`${styles.shutterFace} ${styles.faceBack}`}>
+              <div className={styles.paneGrid}>
+                {[...Array(6)].map((_, i) => (
+                  <div key={`right-back-${i}`} className={styles.pane}>
+                    <div className={styles.glass} />
+                  </div>
+                ))}
+              </div>
             </div>
           </motion.div>
         </div>
