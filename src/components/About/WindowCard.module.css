@@ -1,8 +1,9 @@
 .windowWrapper {
   width: 100%;
-  max-width: 400px;
+  max-width: 450px;
+  aspect-ratio: 4/5;
+  perspective: 1200px;
   margin: 0 auto;
-  aspect-ratio: 3 / 4;
 }
 
 .windowFrame {
@@ -56,15 +57,13 @@
   bottom: 32px;
   display: flex;
   pointer-events: none;
-  perspective: 1200px; /* Moved from wrapper to fix scroll culling */
   transform-style: preserve-3d;
-  transform: translateZ(30px); /* Prevent z-fighting and clipping with windowContent */
   z-index: 10; /* Ensure shutters are above content */
 }
 
 .shutter {
   flex: 1;
-  background: #bd6c3b; /* Solid background prevents gaps */
+  background: transparent;
   border: 16px solid #b86b3e; /* Even thicker wood shutter frame */
   position: relative;
   box-shadow: inset 0 0 15px rgba(0,0,0,0.3), 0 0 20px rgba(0,0,0,0.5); 
@@ -79,7 +78,23 @@
   border-left: 8px solid #8a4822; 
 }
 
-/* 3D Thickness Edges */
+/* 3D Thickness Edges & Back face */
+.shutterBack {
+  position: absolute;
+  inset: -16px; /* Cover outer border */
+  border: 16px solid #b86b3e; /* Same as front border */
+  transform: translateZ(-24px); /* Pushed back by thickness */
+  pointer-events: none;
+}
+.shutterBackLeft {
+  border-right: 8px solid #8a4822; 
+  right: -8px; /* Match inner stile */
+}
+.shutterBackRight {
+  border-left: 8px solid #8a4822; 
+  left: -8px; /* Match inner stile */
+}
+
 .edge {
   position: absolute;
   background: #5a2e15; /* Dark wood for thickness shadow */
@@ -87,34 +102,34 @@
 
 /* Left Shutter Edges */
 .shutterLeft .edgeRight {
-  top: -16px; bottom: -16px; right: -8px; width: 24px;
+  top: -16px; bottom: -16px; right: -8.5px; width: 25px; /* Added 0.5px overlap for gap */
   transform-origin: right center;
   transform: rotateY(-90deg);
 }
 .shutterLeft .edgeTop {
-  top: -16px; left: -16px; right: -8px; height: 24px;
+  top: -16px; left: -16px; right: -8px; height: 25px; /* overlap */
   transform-origin: top center;
   transform: rotateX(-90deg);
 }
 .shutterLeft .edgeBottom {
-  bottom: -16px; left: -16px; right: -8px; height: 24px;
+  bottom: -16.5px; left: -16px; right: -8px; height: 25px; /* overlap */
   transform-origin: bottom center;
   transform: rotateX(90deg);
 }
 
 /* Right Shutter Edges */
 .shutterRight .edgeLeft {
-  top: -16px; bottom: -16px; left: -8px; width: 24px;
+  top: -16px; bottom: -16px; left: -8.5px; width: 25px; /* overlap */
   transform-origin: left center;
   transform: rotateY(90deg);
 }
 .shutterRight .edgeTop {
-  top: -16px; left: -8px; right: -16px; height: 24px;
+  top: -16px; left: -8px; right: -16px; height: 25px; /* overlap */
   transform-origin: top center;
   transform: rotateX(-90deg);
 }
 .shutterRight .edgeBottom {
-  bottom: -16px; left: -8px; right: -16px; height: 24px;
+  bottom: -16.5px; left: -8px; right: -16px; height: 25px; /* overlap */
   transform-origin: bottom center;
   transform: rotateX(90deg);
 }
