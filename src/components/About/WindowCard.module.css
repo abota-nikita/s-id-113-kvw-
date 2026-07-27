@@ -10,19 +10,21 @@
   position: relative;
   width: 100%;
   height: 100%;
-  background: var(--window-frame);
-  padding: 12px;
+  background: #bd6c3b; /* Wooden frame base color like image */
+  padding: 16px;
   border-radius: 4px;
-  box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.15),
-              inset 0 0 0 2px rgba(255, 255, 255, 0.1);
+  box-shadow: 
+    0 20px 40px -10px rgba(0, 0, 0, 0.25),
+    inset 0 0 0 4px #8a4822, /* Inner dark wood rim */
+    inset 0 0 0 8px #d28555; /* Outer highlight */
 }
 
 .windowContent {
   position: absolute;
-  top: 12px;
-  left: 12px;
-  right: 12px;
-  bottom: 12px;
+  top: 16px;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
   background: var(--bg-primary);
   display: flex;
   flex-direction: column;
@@ -31,6 +33,7 @@
   text-align: center;
   padding: 2rem;
   border-radius: 2px;
+  box-shadow: inset 0 0 20px rgba(0,0,0,0.05);
 }
 
 .windowContent h3 {
@@ -47,10 +50,10 @@
 
 .shuttersContainer {
   position: absolute;
-  top: 12px;
-  left: 12px;
-  right: 12px;
-  bottom: 12px;
+  top: 16px;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
   display: flex;
   pointer-events: none;
   transform-style: preserve-3d;
@@ -59,18 +62,34 @@
 .shutter {
   flex: 1;
   background: rgba(255, 255, 255, 0.1);
-  border: 4px solid var(--window-frame);
-  backdrop-filter: blur(4px);
+  border: 6px solid #b86b3e; /* Wood shutter frame */
   position: relative;
-  box-shadow: inset 0 0 20px rgba(0,0,0,0.1);
+  box-shadow: inset 0 0 10px rgba(0,0,0,0.2), 0 0 10px rgba(0,0,0,0.5); /* Drop shadow when opened inward */
 }
 
 .shutterLeft {
-  border-right: 2px solid var(--window-frame);
+  border-right: 3px solid #8a4822;
 }
 
 .shutterRight {
-  border-left: 2px solid var(--window-frame);
+  border-left: 3px solid #8a4822;
+}
+
+.paneGrid {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr 1fr;
+  gap: 4px; /* Thickness of mullions */
+  background: #bd6c3b; /* Mullion color */
+  border: 4px solid transparent; /* Inner offset */
+  z-index: 1;
+}
+
+.pane {
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 0 15px rgba(255,255,255,0.2);
 }
 
 .glass {
@@ -83,4 +102,5 @@
     rgba(255, 255, 255, 0) 50%,
     rgba(255, 255, 255, 0.1) 100%
   );
+  z-index: 2;
 }
