@@ -37,8 +37,14 @@ const Contact = () => {
         </div>
 
         <div className={styles.bottom}>
-          <div className={styles.logoContainer}>
-            <img src={logo} alt="Kyiv's Windows Logo Large" className={styles.largeLogo} />
+          <div className={styles.logoSection}>
+            <div className={styles.logoText}>
+              <h3>About Us</h3>
+              <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+            </div>
+            <div className={styles.logoContainer}>
+              <img src={logo} alt="Kyiv's Windows Logo Large" className={styles.largeLogo} />
+            </div>
           </div>
           <div className={styles.bottomContent}>
             <p>&copy; {new Date().getFullYear()} Kyiv's Windows. All rights reserved.</p>
