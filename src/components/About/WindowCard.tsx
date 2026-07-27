@@ -15,12 +15,12 @@ const WindowCard = ({ title, description, index }: WindowCardProps) => {
 
   const shutterVariantsLeft: Variants = {
     closed: { rotateY: 0 },
-    open: { rotateY: 144, transition: { duration: 1.2, ease: [0.22, 1, 0.36, 1], delay: index * 0.2 } }
+    open: { rotateY: 144, transition: { duration: 1.2, ease: [0.22, 1, 0.36, 1], delay: 0.4 + index * 0.2 } }
   };
 
   const shutterVariantsRight: Variants = {
     closed: { rotateY: 0 },
-    open: { rotateY: -144, transition: { duration: 1.2, ease: [0.22, 1, 0.36, 1], delay: index * 0.2 } }
+    open: { rotateY: -144, transition: { duration: 1.2, ease: [0.22, 1, 0.36, 1], delay: 0.4 + index * 0.2 } }
   };
 
   const contentVariants: Variants = {
@@ -28,7 +28,7 @@ const WindowCard = ({ title, description, index }: WindowCardProps) => {
     visible: { 
       opacity: 1, 
       scale: 1, 
-      transition: { duration: 0.8, delay: (index * 0.2) + 0.5, ease: "easeOut" } 
+      transition: { duration: 0.8, delay: 0.4 + (index * 0.2) + 0.5, ease: "easeOut" } 
     }
   };
 
