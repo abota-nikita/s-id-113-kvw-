@@ -78,47 +78,7 @@
   border-left: 8px solid #8a4822; 
 }
 
-/* 3D Thickness Edges */
-.edge {
-  position: absolute;
-  background: #5a2e15; /* Dark wood for thickness shadow */
-  backface-visibility: hidden;
-  box-shadow: 0 0 2px #5a2e15; /* Fills in subpixel seams */
-}
 
-/* Left Shutter Edges */
-.shutterLeft .edgeRight {
-  top: -17px; bottom: -17px; right: -8.5px; width: 25px; /* slight overlap to fix seams */
-  transform-origin: right center;
-  transform: rotateY(-90deg);
-}
-.shutterLeft .edgeTop {
-  top: -16px; left: -17px; right: -9px; height: 25px;
-  transform-origin: top center;
-  transform: rotateX(-90deg);
-}
-.shutterLeft .edgeBottom {
-  bottom: -16px; left: -17px; right: -9px; height: 25px;
-  transform-origin: bottom center;
-  transform: rotateX(90deg);
-}
-
-/* Right Shutter Edges */
-.shutterRight .edgeLeft {
-  top: -17px; bottom: -17px; left: -8.5px; width: 25px;
-  transform-origin: left center;
-  transform: rotateY(90deg);
-}
-.shutterRight .edgeTop {
-  top: -16px; left: -9px; right: -17px; height: 25px;
-  transform-origin: top center;
-  transform: rotateX(-90deg);
-}
-.shutterRight .edgeBottom {
-  bottom: -16px; left: -9px; right: -17px; height: 25px;
-  transform-origin: bottom center;
-  transform: rotateX(90deg);
-}
 
 .paneGrid {
   position: absolute;
