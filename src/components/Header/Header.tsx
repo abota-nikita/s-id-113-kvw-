@@ -13,6 +13,7 @@ const Header = () => {
         <nav className={styles.nav}>
           <a href="#about" className={styles.navLink}>About</a>
           <a href="#contact" className={styles.navLink}>Contact</a>
+          <a href="https://github.com/abota-nikita" target="_blank" rel="noopener noreferrer" className={styles.navLink}>GitHub</a>
           <button className={styles.mobileMenu}>
             <Menu size={24} />
           </button>

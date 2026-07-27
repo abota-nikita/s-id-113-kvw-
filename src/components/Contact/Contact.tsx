@@ -38,6 +38,7 @@ const Contact = () => {
         <div className={styles.bottom}>
           <p>&copy; {new Date().getFullYear()} Kyiv's Windows. All rights reserved.</p>
           <div className={styles.legal}>
+            <a href="https://github.com/abota-nikita" target="_blank" rel="noopener noreferrer">GitHub</a>
             <a href="#">Privacy Policy</a>
             <a href="#">Terms of Service</a>
           </div>
