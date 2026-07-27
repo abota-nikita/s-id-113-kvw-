@@ -1,6 +1,7 @@
 import styles from './Contact.module.css';
 import { ArrowRight, Mail, Phone, MapPin } from 'lucide-react';
 import { motion } from 'framer-motion';
+import logo from '../../assets/logo.png';
 
 const Contact = () => {
   return (
@@ -33,6 +34,11 @@ const Contact = () => {
             <Mail size={24} className={styles.icon} />
             <p>hello@kyivswindows.com<br/>Support 24/7</p>
           </div>
+        </div>
+
+        <div className={styles.footerLogoSection}>
+          <img src={logo} alt="Kyiv's Windows Logo" className={styles.largeLogo} />
+          <span className={styles.logoText}>Kyiv's Windows</span>
         </div>
 
         <div className={styles.bottom}>
