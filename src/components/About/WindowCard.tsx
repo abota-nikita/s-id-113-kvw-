@@ -1,5 +1,6 @@
 import { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
+import type { Variants } from 'framer-motion';
 import styles from './WindowCard.module.css';
 
 interface WindowCardProps {
@@ -12,17 +13,17 @@ const WindowCard = ({ title, description, index }: WindowCardProps) => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
-  const shutterVariantsLeft = {
+  const shutterVariantsLeft: Variants = {
     closed: { rotateY: 0 },
     open: { rotateY: -105, transition: { duration: 1.2, ease: [0.22, 1, 0.36, 1], delay: index * 0.2 } }
   };
 
-  const shutterVariantsRight = {
+  const shutterVariantsRight: Variants = {
     closed: { rotateY: 0 },
     open: { rotateY: 105, transition: { duration: 1.2, ease: [0.22, 1, 0.36, 1], delay: index * 0.2 } }
   };
 
-  const contentVariants = {
+  const contentVariants: Variants = {
     hidden: { opacity: 0, scale: 0.95 },
     visible: { 
       opacity: 1, 
