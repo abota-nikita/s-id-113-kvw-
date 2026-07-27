@@ -31,7 +31,7 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   row-gap: 4rem;
-  column-gap: 8rem;
+  column-gap: 6rem;
   align-items: center;
 }
 
