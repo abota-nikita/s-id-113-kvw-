@@ -67,6 +67,7 @@
   border: 16px solid #b86b3e; /* Even thicker wood shutter frame */
   position: relative;
   box-shadow: inset 0 0 15px rgba(0,0,0,0.3), 0 0 20px rgba(0,0,0,0.5); 
+  transform-style: preserve-3d;
 }
 
 .shutterLeft {
@@ -75,6 +76,47 @@
 
 .shutterRight {
   border-left: 8px solid #8a4822; 
+}
+
+/* 3D Thickness Edges */
+.edge {
+  position: absolute;
+  background: #5a2e15; /* Dark wood for thickness shadow */
+  backface-visibility: hidden;
+}
+
+/* Left Shutter Edges */
+.shutterLeft .edgeRight {
+  top: -16px; bottom: -16px; right: -8px; width: 24px;
+  transform-origin: right center;
+  transform: rotateY(-90deg);
+}
+.shutterLeft .edgeTop {
+  top: -16px; left: -16px; right: -8px; height: 24px;
+  transform-origin: top center;
+  transform: rotateX(-90deg);
+}
+.shutterLeft .edgeBottom {
+  bottom: -16px; left: -16px; right: -8px; height: 24px;
+  transform-origin: bottom center;
+  transform: rotateX(90deg);
+}
+
+/* Right Shutter Edges */
+.shutterRight .edgeLeft {
+  top: -16px; bottom: -16px; left: -8px; width: 24px;
+  transform-origin: left center;
+  transform: rotateY(90deg);
+}
+.shutterRight .edgeTop {
+  top: -16px; left: -8px; right: -16px; height: 24px;
+  transform-origin: top center;
+  transform: rotateX(-90deg);
+}
+.shutterRight .edgeBottom {
+  bottom: -16px; left: -8px; right: -16px; height: 24px;
+  transform-origin: bottom center;
+  transform: rotateX(90deg);
 }
 
 .paneGrid {

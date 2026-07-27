@@ -55,12 +55,16 @@ const WindowCard = ({ title, description, index }: WindowCardProps) => {
             animate={isInView ? "open" : "closed"}
             style={{ transformOrigin: 'left' }}
           >
+            <div className={`${styles.edge} ${styles.edgeRight}`} />
+            <div className={`${styles.edge} ${styles.edgeTop}`} />
+            <div className={`${styles.edge} ${styles.edgeBottom}`} />
             <div className={styles.paneGrid}>
-              <div className={styles.pane}></div><div className={styles.pane}></div>
-              <div className={styles.pane}></div><div className={styles.pane}></div>
-              <div className={styles.pane}></div><div className={styles.pane}></div>
+              {[...Array(6)].map((_, i) => (
+                <div key={`left-${i}`} className={styles.pane}>
+                  <div className={styles.glass} />
+                </div>
+              ))}
             </div>
-            <div className={styles.glass}></div>
           </motion.div>
           
           <motion.div 
@@ -70,12 +74,16 @@ const WindowCard = ({ title, description, index }: WindowCardProps) => {
             animate={isInView ? "open" : "closed"}
             style={{ transformOrigin: 'right' }}
           >
+            <div className={`${styles.edge} ${styles.edgeLeft}`} />
+            <div className={`${styles.edge} ${styles.edgeTop}`} />
+            <div className={`${styles.edge} ${styles.edgeBottom}`} />
             <div className={styles.paneGrid}>
-              <div className={styles.pane}></div><div className={styles.pane}></div>
-              <div className={styles.pane}></div><div className={styles.pane}></div>
-              <div className={styles.pane}></div><div className={styles.pane}></div>
+              {[...Array(6)].map((_, i) => (
+                <div key={`right-${i}`} className={styles.pane}>
+                  <div className={styles.glass} />
+                </div>
+              ))}
             </div>
-             <div className={styles.glass}></div>
           </motion.div>
         </div>
       </div>
