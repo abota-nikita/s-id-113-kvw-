@@ -30,8 +30,8 @@
 .grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  row-gap: 5rem;
-  column-gap: 6rem;
+  row-gap: 4rem;
+  column-gap: 8rem;
   align-items: center;
 }
 
@@ -41,12 +41,12 @@
 
 .left {
   justify-content: flex-end;
-  padding-right: 4rem;
+  padding-right: 2rem;
 }
 
 .right {
   justify-content: flex-start;
-  padding-left: 4rem;
+  padding-left: 2rem;
 }
 
 .empty {
