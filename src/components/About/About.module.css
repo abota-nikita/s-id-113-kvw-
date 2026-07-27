@@ -31,6 +31,7 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   row-gap: 6rem;
+  column-gap: 4rem;
   align-items: center;
 }
 
@@ -39,23 +40,23 @@
 }
 
 .left {
-  justify-content: flex-start;
-  padding-left: 4rem;
+  justify-content: center;
+  padding: 0;
 }
 
 .right {
-  justify-content: flex-end;
-  padding-right: 4rem;
+  justify-content: center;
+  padding: 0;
 }
 
 .empty {
   display: block;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 1024px) {
   .grid {
     grid-template-columns: 1fr;
-    row-gap: 3rem;
+    row-gap: 4rem;
   }
   .left, .right {
     justify-content: center;

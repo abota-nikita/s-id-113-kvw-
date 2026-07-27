@@ -1,6 +1,6 @@
 .windowWrapper {
   width: 100%;
-  max-width: 450px;
+  max-width: 400px;
   aspect-ratio: 4/5;
   perspective: 1200px;
   margin: 0 auto;
