@@ -1,0 +1,74 @@
+import { useRef } from 'react';
+import { motion, useInView } from 'framer-motion';
+import styles from './WindowCard.module.css';
+
+interface WindowCardProps {
+  title: string;
+  description: string;
+  index: number;
+}
+
+const WindowCard = ({ title, description, index }: WindowCardProps) => {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: "-100px" });
+
+  const shutterVariantsLeft = {
+    closed: { rotateY: 0 },
+    open: { rotateY: -105, transition: { duration: 1.2, ease: [0.22, 1, 0.36, 1], delay: index * 0.2 } }
+  };
+
+  const shutterVariantsRight = {
+    closed: { rotateY: 0 },
+    open: { rotateY: 105, transition: { duration: 1.2, ease: [0.22, 1, 0.36, 1], delay: index * 0.2 } }
+  };
+
+  const contentVariants = {
+    hidden: { opacity: 0, scale: 0.95 },
+    visible: { 
+      opacity: 1, 
+      scale: 1, 
+      transition: { duration: 0.8, delay: (index * 0.2) + 0.5, ease: "easeOut" } 
+    }
+  };
+
+  return (
+    <div className={styles.windowWrapper} ref={ref}>
+      <div className={styles.windowFrame}>
+        {/* Inside Content */}
+        <motion.div 
+          className={styles.windowContent}
+          variants={contentVariants}
+          initial="hidden"
+          animate={isInView ? "visible" : "hidden"}
+        >
+          <h3>{title}</h3>
+          <p>{description}</p>
+        </motion.div>
+
+        {/* Shutters */}
+        <div className={styles.shuttersContainer}>
+          <motion.div 
+            className={`${styles.shutter} ${styles.shutterLeft}`}
+            variants={shutterVariantsLeft}
+            initial="closed"
+            animate={isInView ? "open" : "closed"}
+            style={{ transformOrigin: 'left' }}
+          >
+            <div className={styles.glass}></div>
+          </motion.div>
+          <motion.div 
+            className={`${styles.shutter} ${styles.shutterRight}`}
+            variants={shutterVariantsRight}
+            initial="closed"
+            animate={isInView ? "open" : "closed"}
+            style={{ transformOrigin: 'right' }}
+          >
+             <div className={styles.glass}></div>
+          </motion.div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default WindowCard;

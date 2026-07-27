@@ -1,0 +1,86 @@
+.windowWrapper {
+  width: 100%;
+  max-width: 450px;
+  aspect-ratio: 4/5;
+  perspective: 1200px;
+  margin: 0 auto;
+}
+
+.windowFrame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: var(--window-frame);
+  padding: 12px;
+  border-radius: 4px;
+  box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.15),
+              inset 0 0 0 2px rgba(255, 255, 255, 0.1);
+}
+
+.windowContent {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  background: var(--bg-primary);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 2rem;
+  border-radius: 2px;
+}
+
+.windowContent h3 {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+  color: var(--text-primary);
+}
+
+.windowContent p {
+  color: var(--text-secondary);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.shuttersContainer {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  display: flex;
+  pointer-events: none;
+  transform-style: preserve-3d;
+}
+
+.shutter {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.1);
+  border: 4px solid var(--window-frame);
+  backdrop-filter: blur(4px);
+  position: relative;
+  box-shadow: inset 0 0 20px rgba(0,0,0,0.1);
+}
+
+.shutterLeft {
+  border-right: 2px solid var(--window-frame);
+}
+
+.shutterRight {
+  border-left: 2px solid var(--window-frame);
+}
+
+.glass {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.4) 0%,
+    rgba(255, 255, 255, 0.1) 40%,
+    rgba(255, 255, 255, 0) 50%,
+    rgba(255, 255, 255, 0.1) 100%
+  );
+}
