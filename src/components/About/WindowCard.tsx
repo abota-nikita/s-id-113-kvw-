@@ -6,21 +6,20 @@ import styles from './WindowCard.module.css';
 interface WindowCardProps {
   title: string;
   description: string;
-  index: number;
 }
 
-const WindowCard = ({ title, description, index }: WindowCardProps) => {
+const WindowCard = ({ title, description }: WindowCardProps) => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   const shutterVariantsLeft: Variants = {
     closed: { rotateY: 0 },
-    open: { rotateY: 144, transition: { duration: 1.6, ease: [0.65, 0, 0.35, 1], delay: 0.4 + index * 0.2 } }
+    open: { rotateY: 144, transition: { duration: 1.2, ease: [0.22, 1, 0.36, 1], delay: 0.4 } }
   };
 
   const shutterVariantsRight: Variants = {
     closed: { rotateY: 0 },
-    open: { rotateY: -144, transition: { duration: 1.6, ease: [0.65, 0, 0.35, 1], delay: 0.4 + index * 0.2 } }
+    open: { rotateY: -144, transition: { duration: 1.2, ease: [0.22, 1, 0.36, 1], delay: 0.4 } }
   };
 
   const contentVariants: Variants = {
@@ -28,7 +27,7 @@ const WindowCard = ({ title, description, index }: WindowCardProps) => {
     visible: { 
       opacity: 1, 
       scale: 1, 
-      transition: { duration: 0.8, delay: 0.4 + (index * 0.2) + 0.8, ease: "easeOut" } 
+      transition: { duration: 0.8, delay: 0.9, ease: "easeOut" } 
     }
   };
 

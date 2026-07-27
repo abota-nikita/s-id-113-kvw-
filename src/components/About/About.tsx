@@ -35,19 +35,19 @@ const About = () => {
         <div className={styles.grid}>
           {/* Row 1 */}
           <div className={`${styles.gridItem} ${styles.left}`}>
-            <WindowCard index={0} title={features[0].title} description={features[0].description} />
+            <WindowCard title={features[0].title} description={features[0].description} />
           </div>
           <div className={`${styles.gridItem} ${styles.right} ${styles.empty}`}></div>
 
           {/* Row 2 */}
           <div className={`${styles.gridItem} ${styles.left} ${styles.empty}`}></div>
           <div className={`${styles.gridItem} ${styles.right}`}>
-            <WindowCard index={1} title={features[1].title} description={features[1].description} />
+            <WindowCard title={features[1].title} description={features[1].description} />
           </div>
 
           {/* Row 3 */}
           <div className={`${styles.gridItem} ${styles.left}`}>
-            <WindowCard index={2} title={features[2].title} description={features[2].description} />
+            <WindowCard title={features[2].title} description={features[2].description} />
           </div>
           <div className={`${styles.gridItem} ${styles.right} ${styles.empty}`}></div>
         </div>
