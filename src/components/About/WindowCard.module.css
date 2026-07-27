@@ -2,7 +2,6 @@
   width: 100%;
   max-width: 450px;
   aspect-ratio: 4/5;
-  perspective: 1200px;
   margin: 0 auto;
 }
 
@@ -17,7 +16,6 @@
     0 20px 40px -10px rgba(0, 0, 0, 0.25),
     inset 0 0 0 8px #8a4822, /* Inner dark wood rim */
     inset 0 0 0 16px #d28555; /* Outer highlight */
-  transform-style: preserve-3d;
 }
 
 .windowContent {
@@ -58,8 +56,8 @@
   bottom: 32px;
   display: flex;
   pointer-events: none;
-  transform-style: preserve-3d;
   z-index: 10; /* Ensure shutters are above content */
+  overflow: hidden; /* Hide shutters if they scale beyond, though scaleX(0) shrinks them */
 }
 
 .shutter {
@@ -68,7 +66,6 @@
   border: 16px solid #b86b3e; /* Even thicker wood shutter frame */
   position: relative;
   box-shadow: inset 0 0 15px rgba(0,0,0,0.3), 0 0 20px rgba(0,0,0,0.5); 
-  transform-style: preserve-3d;
 }
 
 .shutterLeft {
@@ -77,47 +74,6 @@
 
 .shutterRight {
   border-left: 8px solid #8a4822; 
-}
-
-/* 3D Thickness Edges */
-.edge {
-  position: absolute;
-  background: #5a2e15; /* Dark wood for thickness shadow */
-  backface-visibility: hidden;
-}
-
-/* Left Shutter Edges */
-.shutterLeft .edgeRight {
-  top: -16px; bottom: -16px; right: -8px; width: 24px;
-  transform-origin: right center;
-  transform: rotateY(90deg); /* Points to -Z */
-}
-.shutterLeft .edgeTop {
-  top: -16px; left: -16px; right: -8px; height: 24px;
-  transform-origin: top center;
-  transform: rotateX(-90deg); /* Points to -Z */
-}
-.shutterLeft .edgeBottom {
-  bottom: -16px; left: -16px; right: -8px; height: 24px;
-  transform-origin: bottom center;
-  transform: rotateX(90deg); /* Points to -Z */
-}
-
-/* Right Shutter Edges */
-.shutterRight .edgeLeft {
-  top: -16px; bottom: -16px; left: -8px; width: 24px;
-  transform-origin: left center;
-  transform: rotateY(-90deg); /* Points to -Z */
-}
-.shutterRight .edgeTop {
-  top: -16px; left: -8px; right: -16px; height: 24px;
-  transform-origin: top center;
-  transform: rotateX(-90deg); /* Points to -Z */
-}
-.shutterRight .edgeBottom {
-  bottom: -16px; left: -8px; right: -16px; height: 24px;
-  transform-origin: bottom center;
-  transform: rotateX(90deg); /* Points to -Z */
 }
 
 .paneGrid {
