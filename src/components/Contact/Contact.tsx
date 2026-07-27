@@ -21,6 +21,17 @@ const Contact = () => {
           </a>
         </motion.div>
 
+        <motion.div 
+          className={styles.logoContainer}
+          initial={{ opacity: 0, scale: 0.95 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+        >
+          <img src={logo} alt="Kyiv's Windows Logo" className={styles.largeLogo} />
+          <span className={styles.logoText}>Kyiv's Windows</span>
+        </motion.div>
+
         <div className={styles.info}>
           <div className={styles.infoBlock}>
             <MapPin size={24} className={styles.icon} />
@@ -34,11 +45,6 @@ const Contact = () => {
             <Mail size={24} className={styles.icon} />
             <p>hello@kyivswindows.com<br/>Support 24/7</p>
           </div>
-        </div>
-
-        <div className={styles.footerLogoSection}>
-          <img src={logo} alt="Kyiv's Windows Logo" className={styles.largeLogo} />
-          <span className={styles.logoText}>Kyiv's Windows</span>
         </div>
 
         <div className={styles.bottom}>
