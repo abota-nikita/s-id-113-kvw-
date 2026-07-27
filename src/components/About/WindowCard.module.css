@@ -78,16 +78,58 @@
   border-left: 8px solid #8a4822; 
 }
 
+/* 3D Thickness Edges */
+.edge {
+  position: absolute;
+  background: #5a2e15; 
+  backface-visibility: hidden;
+  /* Bleed the color slightly to hide 3D subpixel seams */
+  box-shadow: 0 0 1px 1px #5a2e15;
+}
 
+/* Left Shutter Edges */
+.shutterLeft .edgeRight {
+  top: -16px; bottom: -16px; right: -8px; width: 24px;
+  transform-origin: right center;
+  transform: rotateY(-90deg) translateX(0.5px);
+}
+.shutterLeft .edgeTop {
+  top: -16px; left: -16px; right: -8px; height: 24px;
+  transform-origin: top center;
+  transform: rotateX(-90deg) translateY(-0.5px);
+}
+.shutterLeft .edgeBottom {
+  bottom: -16px; left: -16px; right: -8px; height: 24px;
+  transform-origin: bottom center;
+  transform: rotateX(90deg) translateY(0.5px);
+}
+
+/* Right Shutter Edges */
+.shutterRight .edgeLeft {
+  top: -16px; bottom: -16px; left: -8px; width: 24px;
+  transform-origin: left center;
+  transform: rotateY(90deg) translateX(-0.5px);
+}
+.shutterRight .edgeTop {
+  top: -16px; left: -8px; right: -16px; height: 24px;
+  transform-origin: top center;
+  transform: rotateX(-90deg) translateY(-0.5px);
+}
+.shutterRight .edgeBottom {
+  bottom: -16px; left: -8px; right: -16px; height: 24px;
+  transform-origin: bottom center;
+  transform: rotateX(90deg) translateY(0.5px);
+}
 
 .paneGrid {
   position: absolute;
-  inset: 0;
+  /* Negative inset makes the grid tuck under the thick border, preventing light leaks */
+  inset: -1px;
   display: grid;
   grid-template-columns: 1fr 1fr;
   grid-template-rows: 1fr 1fr 1fr;
-  gap: 12px; /* Even thicker mullions */
-  background: #bd6c3b; /* Mullion color */
+  gap: 12px;
+  background: #bd6c3b; 
   border: 8px solid transparent; 
   z-index: 1;
 }
