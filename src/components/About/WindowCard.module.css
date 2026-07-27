@@ -10,21 +10,21 @@
   position: relative;
   width: 100%;
   height: 100%;
-  background: #bd6c3b; /* Wooden frame base color like image */
-  padding: 16px;
+  background: #bd6c3b; /* Wooden frame base color */
+  padding: 24px; /* Thicker outer frame */
   border-radius: 4px;
   box-shadow: 
     0 20px 40px -10px rgba(0, 0, 0, 0.25),
-    inset 0 0 0 4px #8a4822, /* Inner dark wood rim */
-    inset 0 0 0 8px #d28555; /* Outer highlight */
+    inset 0 0 0 6px #8a4822, /* Inner dark wood rim */
+    inset 0 0 0 12px #d28555; /* Outer highlight */
 }
 
 .windowContent {
   position: absolute;
-  top: 16px;
-  left: 16px;
-  right: 16px;
-  bottom: 16px;
+  top: 24px;
+  left: 24px;
+  right: 24px;
+  bottom: 24px;
   background: var(--bg-primary);
   display: flex;
   flex-direction: column;
@@ -50,10 +50,10 @@
 
 .shuttersContainer {
   position: absolute;
-  top: 16px;
-  left: 16px;
-  right: 16px;
-  bottom: 16px;
+  top: 24px;
+  left: 24px;
+  right: 24px;
+  bottom: 24px;
   display: flex;
   pointer-events: none;
   transform-style: preserve-3d;
@@ -61,18 +61,18 @@
 
 .shutter {
   flex: 1;
-  background: rgba(255, 255, 255, 0.1);
-  border: 6px solid #b86b3e; /* Wood shutter frame */
+  background: transparent; /* Make shutter completely transparent so we see glass */
+  border: 12px solid #b86b3e; /* Thicker wood shutter frame */
   position: relative;
-  box-shadow: inset 0 0 10px rgba(0,0,0,0.2), 0 0 10px rgba(0,0,0,0.5); /* Drop shadow when opened inward */
+  box-shadow: inset 0 0 15px rgba(0,0,0,0.3), 0 0 15px rgba(0,0,0,0.4); 
 }
 
 .shutterLeft {
-  border-right: 3px solid #8a4822;
+  border-right: 6px solid #8a4822; /* Thicker center meet */
 }
 
 .shutterRight {
-  border-left: 3px solid #8a4822;
+  border-left: 6px solid #8a4822; /* Thicker center meet */
 }
 
 .paneGrid {
@@ -81,15 +81,15 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   grid-template-rows: 1fr 1fr 1fr;
-  gap: 4px; /* Thickness of mullions */
+  gap: 8px; /* Thicker mullions */
   background: #bd6c3b; /* Mullion color */
-  border: 4px solid transparent; /* Inner offset */
+  border: 6px solid transparent; /* Inner offset */
   z-index: 1;
 }
 
 .pane {
-  background: rgba(255, 255, 255, 0.1);
-  box-shadow: inset 0 0 15px rgba(255,255,255,0.2);
+  background: rgba(255, 255, 255, 0.05); /* Almost fully transparent glass */
+  box-shadow: inset 0 0 10px rgba(255,255,255,0.1);
 }
 
 .glass {
@@ -97,10 +97,10 @@
   inset: 0;
   background: linear-gradient(
     135deg,
-    rgba(255, 255, 255, 0.4) 0%,
-    rgba(255, 255, 255, 0.1) 40%,
+    rgba(255, 255, 255, 0.2) 0%,
+    rgba(255, 255, 255, 0.05) 40%,
     rgba(255, 255, 255, 0) 50%,
-    rgba(255, 255, 255, 0.1) 100%
+    rgba(255, 255, 255, 0.05) 100%
   );
   z-index: 2;
 }

@@ -15,12 +15,12 @@ const WindowCard = ({ title, description, index }: WindowCardProps) => {
 
   const shutterVariantsLeft: Variants = {
     closed: { rotateY: 0 },
-    open: { rotateY: 105, transition: { duration: 1.2, ease: [0.22, 1, 0.36, 1], delay: index * 0.2 } }
+    open: { rotateY: -105, transition: { duration: 1.2, ease: [0.22, 1, 0.36, 1], delay: index * 0.2 } }
   };
 
   const shutterVariantsRight: Variants = {
     closed: { rotateY: 0 },
-    open: { rotateY: -105, transition: { duration: 1.2, ease: [0.22, 1, 0.36, 1], delay: index * 0.2 } }
+    open: { rotateY: 105, transition: { duration: 1.2, ease: [0.22, 1, 0.36, 1], delay: index * 0.2 } }
   };
 
   const contentVariants: Variants = {
