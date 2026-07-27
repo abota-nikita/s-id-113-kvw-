@@ -90,34 +90,34 @@
 
 /* Left Shutter Edges */
 .shutterLeft .edgeRight {
-  top: -16px; bottom: -16px; right: -8px; width: 24px;
+  top: 0; bottom: 0; right: 0; width: 24px;
   transform-origin: right center;
   transform: rotateY(-90deg);
 }
 .shutterLeft .edgeTop {
-  top: -16px; left: -16px; right: -8px; height: 24px;
+  top: 0; left: 0; right: 0; height: 24px;
   transform-origin: top center;
   transform: rotateX(-90deg);
 }
 .shutterLeft .edgeBottom {
-  bottom: -16px; left: -16px; right: -8px; height: 24px;
+  bottom: 0; left: 0; right: 0; height: 24px;
   transform-origin: bottom center;
   transform: rotateX(90deg);
 }
 
 /* Right Shutter Edges */
 .shutterRight .edgeLeft {
-  top: -16px; bottom: -16px; left: -8px; width: 24px;
+  top: 0; bottom: 0; left: 0; width: 24px;
   transform-origin: left center;
   transform: rotateY(90deg);
 }
 .shutterRight .edgeTop {
-  top: -16px; left: -8px; right: -16px; height: 24px;
+  top: 0; left: 0; right: 0; height: 24px;
   transform-origin: top center;
   transform: rotateX(-90deg);
 }
 .shutterRight .edgeBottom {
-  bottom: -16px; left: -8px; right: -16px; height: 24px;
+  bottom: 0; left: 0; right: 0; height: 24px;
   transform-origin: bottom center;
   transform: rotateX(90deg);
 }
