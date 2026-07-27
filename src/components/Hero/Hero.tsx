@@ -2,11 +2,12 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import styles from './Hero.module.css';
-import hero1 from '../../assets/hero1.png';
-import hero2 from '../../assets/hero2.png';
-import hero3 from '../../assets/hero3.png';
 
-const windowImages = [hero1, hero2, hero3];
+const windowImages = [
+  "/window1.png",
+  "/window2.png",
+  "/window3.png"
+];
 
 const Hero = () => {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
