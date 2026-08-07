@@ -32,7 +32,6 @@ const ShowcaseCarousel = () => {
       <div className={styles.wrapper}>
         <Track direction="left" />
         <Track direction="right" />
-        <Track direction="left" />
       </div>
     </section>
   );
