@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import styles from './Hero.module.css';
 
 const windowImages = [
@@ -47,9 +48,9 @@ const Hero = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
           >
-            <a href="#about" className={styles.cta}>
+            <Link to="/catalog" className={styles.cta}>
               Explore Collection <ArrowRight size={20} />
-            </a>
+            </Link>
           </motion.div>
         </div>
 
